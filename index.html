@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#11131b">
+        <meta name="description" content="Meet Project4Bit and explore an interactive study in digital form.">
+        <title>Project4Bit — Digital in motion</title>
+        <link rel="stylesheet" href="css/site.css">
+        <script src="js/field.js" defer></script>
+    </head>
+    <body>
+        <a class="skip" href="#main">Skip to content</a>
+        <header class="bar wrap">
+            <a class="brand" href="#main"><span class="mark" aria-hidden="true">✣</span> Project4Bit</a>
+            <nav aria-label="Main navigation">
+                <a href="#studio">Studio</a>
+                <a class="contact-link" href="#contact">Get in touch</a>
+            </nav>
+        </header>
+        <main id="main">
+            <!-- The canvas is decorative. All information and controls live in HTML. -->
+            <section class="hero wrap" aria-labelledby="headline">
+                <div class="intro">
+                    <p class="label">Independent digital studio</p>
+                    <h1 id="headline">A bit of<br><em>possibility.</em></h1>
+                    <p class="lead">Welcome to Project4Bit. A space for exploring the intersection of code, form, and motion.</p>
+                    <a class="button" href="#studio">Explore the studio</a>
+                </div>
+                <figure>
+                    <div class="field"><canvas aria-hidden="true"></canvas></div>
+                    <figcaption><span>Particle study</span><button hidden id="motion" type="button">Pause motion</button></figcaption>
+                </figure>
+            </section>
+            <section class="studio wrap" id="studio" aria-labelledby="studio-title">
+                <p class="label">The studio</p>
+                <div>
+                    <h2 id="studio-title">Inside the form.</h2>
+                    <p>Four bits can describe sixteen values. Our name starts with that small unit of possibility. The moving sculpture above explores the same idea visually, building a continuous form from individual points.</p>
+                    <details>
+                        <summary>How the study works</summary>
+                        <p>A few lines of geometry place points around a twisted loop. Depth changes their size and brightness. Move your pointer over the sculpture to shift your perspective.</p>
+                    </details>
+                </div>
+            </section>
+        </main>
+        <footer class="wrap" id="contact">
+            <div><p class="label">Contact</p><h2>Start a conversation.</h2></div>
+            <a class="email" href="mailto:project4bit@gmail.com">project4bit@gmail.com</a>
+        </footer>
+    </body>
+</html>
