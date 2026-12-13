@@ -3,19 +3,36 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#11131b">
+        <meta name="theme-color" content="#F5F2EB">
         <meta name="description" content="Meet Project4Bit and explore an interactive study in digital form.">
-        <title>Project4Bit — Digital in motion</title>
+        <title>Project4Bit â€” Digital in motion</title>
+        <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+        <script src="js/theme.js"></script>
         <link rel="stylesheet" href="css/site.css">
         <script src="js/field.js" defer></script>
     </head>
     <body>
         <a class="skip" href="#main">Skip to content</a>
         <header class="bar wrap">
-            <a class="brand" href="#main"><span class="mark" aria-hidden="true">✣</span> Project4Bit</a>
+            <a class="brand" href="#main" aria-label="Project4Bit">
+                <picture class="light-logo">
+                    <source media="(max-width: 520px)" srcset="assets/icon-light.svg">
+                    <img src="assets/logo-light.svg" alt="Project4Bit">
+                </picture>
+                <picture class="dark-logo">
+                    <source media="(max-width: 520px)" srcset="assets/icon-dark.svg">
+                    <img src="assets/logo-dark.svg" alt="Project4Bit">
+                </picture>
+            </a>
             <nav aria-label="Main navigation">
                 <a href="#studio">Studio</a>
                 <a class="contact-link" href="#contact">Get in touch</a>
+                <button hidden id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                        <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+                        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+                    </svg>
+                </button>
             </nav>
         </header>
         <main id="main">
@@ -39,7 +56,7 @@
                     <p>Four bits can describe sixteen values. Our name starts with that small unit of possibility. The moving sculpture above explores the same idea visually, building a continuous form from individual points.</p>
                     <details>
                         <summary>How the study works</summary>
-                        <p>A few lines of geometry place points around a twisted loop. Depth changes their size and brightness. Move your pointer over the sculpture to shift your perspective.</p>
+                        <p>A few lines of geometry place points around a twisted loop. Depth changes their size and brightness. Hover, tap or swipe sideways across the sculpture. Nearby bits drift apart, then settle back into the loop.</p>
                     </details>
                 </div>
             </section>
