@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Elenco progetti</title>
+</head>
+<body>
+  <main id="project-list">
+    <!-- Aggiungi o duplica una voce per inserire un progetto nella sfera. -->
+    <a class="project" href="https://davidechesviluppa.altervista.org/demo/daniel-opera/" aria-label="Apri il progetto Daniel Opera">
+      <img src="assets/daniel-opera.png" alt="Anteprima Daniel Opera">
+    </a>
+    <a class="project" href="https://davidechesviluppa.altervista.org/demo/la-tana-di-maya/" aria-label="Apri il progetto La Tana di Maya">
+      <img src="assets/la-tana-di-maya.png" alt="Anteprima La Tana di Maya">
+    </a>
+    <a class="project" href="https://davidechesviluppa.altervista.org/demo/deco-rm/" aria-label="Apri il progetto Deco R.M.">
+      <img src="assets/deco-rm.png" alt="Anteprima Deco R.M.">
+    </a>
+    <a class="project" href="https://davidechesviluppa.altervista.org/demo/not-only-barber/" aria-label="Apri il progetto Not Only Barber">
+      <img src="assets/not-only-barber.png" alt="Anteprima Not Only Barber">
+    </a>
+    <a class="project" href="https://davidechesviluppa.altervista.org/demo/mariem-calzolaio/" aria-label="Apri il progetto Mariem Calzolaio">
+      <img src="assets/mariem-calzolaio.png" alt="Anteprima Mariem Calzolaio">
+    </a>
+    <a class="project" href="https://lovi.media/browser/en-US/" aria-label="Apri il progetto Lovi Media">
+      <img src="assets/lovi.media.png" alt="Anteprima Lovi Media">
+    </a>
+    <a class="project" href="https://davidechesviluppa.altervista.org/demo/il-forno-dei-fratelli-tirrito/" aria-label="Apri il progetto Il Forno dei Fratelli Tirrito">
+      <img src="assets/il-forno-dei-fratelli-tirrito.png" alt="Anteprima Il Forno dei Fratelli Tirrito">
+    </a>
+  </main>
+  <script>
+    const projects = [...document.querySelectorAll('#project-list a.project')].map((link) => ({
+      href: link.getAttribute('href'),
+      label: link.getAttribute('aria-label') || link.textContent.trim(),
+      src: link.querySelector('img')?.getAttribute('src'),
+      alt: link.querySelector('img')?.getAttribute('alt') || ''
+    }));
+    let acknowledged = false;
+    window.addEventListener('message', (event) => {
+      if (event.source === window.parent && event.data?.type === 'portfolio:projects-ack') {
+        acknowledged = true;
+      }
+    });
+    function sendProjects() {
+      if (acknowledged) return;
+      window.parent.postMessage({ type: 'portfolio:projects-data', projects }, '*');
+      setTimeout(sendProjects, 200);
+    }
+    sendProjects();
+  </script>
+</body>
+</html>
