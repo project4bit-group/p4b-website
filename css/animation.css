@@ -1,0 +1,30 @@
+.world { position: relative; min-height: 100vh; height: 100svh; overflow: hidden; padding-top: 108px; background: var(--brand-avorio); cursor: grab; touch-action: none; user-select: none; }
+.world.is-dragging, .world.is-dragging .project:hover { cursor: grabbing; }
+.wireframe { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gallery { position: absolute; inset: 0; pointer-events: none; }
+.project { position: absolute; left: 50%; top: 0; display: block; width: 160px; height: 90px; overflow: hidden; border: 0; background: transparent; text-decoration: none; pointer-events: auto; transform-origin: 0 0; backface-visibility: hidden; will-change: transform; }
+.project img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.project::after { display: none; }
+.caption { display: none; }
+.caption small { color: var(--brand-midnight-navy); font: 9px Arial,sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+.arrow { font: 17px Arial,sans-serif; }
+.project:hover { outline: none; cursor: pointer; }
+.project:focus-visible { outline: none; background: rgba(255, 51, 41, .18); }
+.coordinates { position: absolute; z-index: 2; top: 125px; left: 24px; right: 24px; display: flex; justify-content: space-between; color: var(--brand-midnight-navy); opacity: .7; font: 10px/1 monospace; pointer-events: none; }
+.hint { position: fixed; z-index: 5; left: 26px; bottom: 19px; color: var(--brand-midnight-navy); opacity: .7; font: 10px/1.4 Arial,sans-serif; letter-spacing: .11em; text-transform: uppercase; }
+.scroll-indicator { position: fixed; z-index: 5; right: 27px; bottom: 20px; color: var(--brand-midnight-navy); font-size: 18px; animation: bob 1.5s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(5px); } }
+
+@media (max-width: 560px) {
+  .world { padding-top: 130px; }
+  .coordinates { top: 145px; left: 14px; right: 14px; }
+  .hint { left: 14px; bottom: 14px; font-size: 8px; }
+}
+
+@media (max-width: 480px) {
+  .world { padding-top: 118px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-indicator { animation-duration: .01ms !important; }
+}

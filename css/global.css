@@ -1,0 +1,48 @@
+@import url("common.min.css");
+
+:root {
+  color-scheme: light;
+  --tile-w: clamp(100px, 7vw, 138px);
+  --tile-h: calc(var(--tile-w) * 0.63);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--brand-avorio);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--brand-midnight-navy);
+  background: var(--brand-avorio);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+.main-container {
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (min-width: 768px) {
+  .main-container { width: 750px; }
+}
+
+@media (min-width: 992px) {
+  .main-container { width: 970px; }
+}
+
+@media (min-width: 1200px) {
+  .main-container { width: 1170px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

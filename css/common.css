@@ -1,0 +1,42 @@
+:root {
+  --brand-midnight-navy: #0B1B40;
+  --brand-midnight-navy-line: rgba(11, 27, 64, 0.5);
+  --brand-electric-orange: #F25812;
+  --brand-grafite: #383944;
+  --brand-prugna: #39252A;
+  --brand-arancio: #FC785A;
+  --brand-avorio: #F5F2EB;
+  --brand-avorio-line: rgba(245, 242, 235, 0.5);
+  --brand-grigio-chiaro: #BBBCC7;
+  --brand-ardesia: #676772;
+  --brand-pesca: #FFB17A;
+}
+
+:root[data-theme="dark"] {
+  --brand-midnight-navy: #F5F2EB;
+  --brand-midnight-navy-line: rgba(245, 242, 235, 0.5);
+  --brand-avorio: #0B1B40;
+  --brand-avorio-line: rgba(11, 27, 64, 0.5);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--brand-avorio);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--brand-midnight-navy);
+  background: var(--brand-avorio);
+  font-family: "Segoe UI", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
